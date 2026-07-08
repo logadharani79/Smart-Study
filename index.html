@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Study</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(to right, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      width: 280px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+
+    input, select, button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+    }
+
+    button {
+      background: teal;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+.password-box {
+  position: relative;
+  width: 100%;
+}
+
+.password-box input {
+  width: 100%;
+  padding-right: 40px;
+  box-sizing: border-box;
+}
+
+.eye {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>📚 Smart Study</h2>
+
+  <input type="text" id="name" placeholder="Enter your name">
+<div class="password-box">
+  <input type="password" id="password" placeholder="Enter Password">
+  <span class="eye" onclick="togglePassword()">👁</span>
+</div>
+<select id="class">
+    <option value="">Select Class</option>
+    <option>10th</option>
+    <option>12th</option>
+  </select>
+
+  <button onclick="goNext()">Enter</button>
+</div>
+
+
+<script>
+
+async function goNext() {
+
+  let name = document.getElementById("name").value.trim();
+  let password = document.getElementById("password").value;
+  let cls = document.getElementById("class").value;
+
+  if (name === "" || cls === "") {
+    alert("Please fill all fields!");
+    return;
+  }
+
+  try {
+console.log("Name:", name);
+console.log("Password:", password);
+console.log("Class:", cls);
+    
+const response = await fetch("http://localhost:8080/api/users/login", {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify({
+        name: name,
+      })
+
+    });
+
+    if (!response.ok) {
+      alert("Login failed!");
+      return;
+    }
+
+    const user = await response.json();
+
+    // Save logged-in user
+    localStorage.setItem("userId", user.id);
+    localStorage.setItem("currentUser", user.name);
+
+    // Save selected standard
+    localStorage.setItem("class", cls);
+
+    // Update standard in backend
+    await fetch(`http://localhost:8080/api/users/${user.id}/standard`, {
+
+      method: "PUT",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify({
+        standard: cls
+      })
+
+    });
+
+    // Go to subject page
+    window.location.href = "subject.html";
+
+  } catch (error) {
+
+    console.error(error);
+    alert("Cannot connect to backend!");
+
+  }
+
+}
+
+function togglePassword() {
+
+  let password = document.getElementById("password");
+
+  if (password.type === "password") {
+    password.type = "text";
+  } else {
+    password.type = "password";
+  }
+
+}
+
+</script>
+  
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Progress</title>
+
+  <!-- ✅ Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #f4f6f9;
+      padding: 20px;
+    }
+
+    canvas {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 15px;
+      background: teal;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .back-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 10px 15px;
+  background: teal;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+  </style>
+</head>
+
+<body>
+    <button class="back-btn" onclick="goBack()">🔙 Back</button>
+
+<h2>Your Progress 📈</h2>
+
+<canvas id="myChart"></canvas>
+
+<button onclick="goHome()">🏠 Home</button>
+
+<script>
+
+    function goBack() {
+  window.location.href = "subject.html";
+}
+let user = localStorage.getItem("currentUser");
+
+let allData = JSON.parse(localStorage.getItem("progressData")) || {};
+
+let scores = allData[user] || [];
+if(scores.length === 0){
+  document.body.innerHTML += "<p>No data yet 😅<br>Go do a quiz first!</p>";
+}
+
+let labels = scores.map((_, i) => "Test " + (i+1));
+
+new Chart(document.getElementById("myChart"), {
+  type: 'line',
+  data: {
+    labels: labels,
+    datasets: [{
+      label: 'Score',
+      data: scores,
+      borderWidth: 2
+    }]
+  }
+});
+
+function goHome() {
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Learn & Practice</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      padding: 20px;
+      background: #f4f6f9;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 10px;
+      background: teal;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .box {
+      background: white;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+
+    .home-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 10px 15px;
+      background: teal;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🏠 HOME BUTTON -->
+<button class="home-btn" onclick="goHome()">🏠 Home</button>
+
+<h2 id="title"></h2>
+
+<div>
+  <button onclick="showLearn()">Learn 📖</button>
+  <button onclick="showPractice()">Practice ✏️</button>
+</div>
+
+<h3 id="timer" style="color:red;"></h3>
+<div id="output" class="box"></div>
+
+<script>
+let subject = localStorage.getItem("subject");
+let topic = localStorage.getItem("topic");
+let studentClass = localStorage.getItem("class");
+let timeLeft = 60;
+let timerInterval;
+
+document.getElementById("title").innerText =
+  subject + " - " + topic + " (" + studentClass + ")";
+
+// 🏠 GO HOME
+function goHome() {
+  window.location.href = "index.html";
+}
+
+// 📖 LEARN CONTENT
+const learnData = {
+  "10th": {
+    Algebra: [
+      "Algebra is a branch of mathematics that uses letters, symbols, and numbers to represent values and solve problems. It helps students understand relationships between quantities in a simple and organized way. In algebra, letters such as x, y, and z are called variables because their values can change. Algebraic expressions are combinations of variables, numbers, and operations like addition, subtraction, multiplication, and division. For example, 2x + 3 is an algebraic expression. Equations are statements that show two expressions are equal, such as x + 2 = 5. Solving equations means finding the value of the variable. Algebra is useful in daily life for budgeting, shopping, measurements, and problem-solving. It also builds the foundation for advanced mathematics. Learning algebra improves logical thinking and analytical skills",
+    "Important concepts in algebra include terms, coefficients, constants, and like terms. A term is a single part of an expression, such as 3x or 5. A coefficient is the number attached to a variable, like 4 in 4y. A constant is a fixed value, such as 7. Like terms are terms that have the same variable and power, like 2x and 5x. These can be added or subtracted easily. Algebra also involves formulas, identities, and factorization. Students learn how to simplify expressions and solve linear equations step by step. Algebra is widely used in science, engineering, economics, and computer programming. A strong understanding of algebra helps students perform better in many other subjects."
+  ],
+    Geometry: [
+      "Geometry is the branch of mathematics that deals with shapes, sizes, angles, lines, and space. It helps us understand the physical world around us by studying the properties of different figures. Basic geometric figures include points, lines, line segments, rays, and angles. Shapes such as triangles, squares, rectangles, circles, and polygons are important parts of geometry. Geometry teaches us how to measure lengths, areas, perimeters, and volumes. It also explains how shapes are related to each other. For example, a triangle has three sides and three angles, while a rectangle has opposite sides equal. Geometry is useful in construction, architecture, art, and design. It helps develop visual reasoning and problem-solving skills. It is one of the most practical parts of mathematics..",
+      "In geometry, students learn about different types of angles such as acute, right, obtuse, and straight angles. They also study properties of triangles, quadrilaterals, circles, and other plane figures. The sum of the angles in a triangle is always 180 degrees. Geometric tools like rulers, protractors, and compasses are used to draw and measure shapes accurately. Geometry also includes concepts like congruence, symmetry, and similarity. Congruent figures are exactly the same in shape and size. Similar figures have the same shape but may differ in size. Coordinate geometry connects algebra and geometry using graphs and points. Geometry is important for engineering drawings, maps, and building plans. Understanding geometry helps students see mathematics in the real world.."
+    ],
+    Trigonometry: [
+      "Trigonometry is a branch of mathematics that studies the relationship between the angles and sides of triangles. It is especially useful in right-angled triangles. The three basic trigonometric ratios are sine (sin), cosine (cos), and tangent (tan). These ratios help us calculate unknown sides or angles in a triangle. For example, sin A = opposite/hypotenuse, cos A = adjacent/hypotenuse, and tan A = opposite/adjacent. Trigonometry is very important in measuring heights and distances. It is used in fields such as engineering, astronomy, navigation, and architecture. Students usually begin by learning standard angle values such as 0°, 30°, 45°, 60°, and 90°. Trigonometry also helps in solving real-life problems involving slopes and measurements. It is an interesting and practical part of mathematics.",
+      "To understand trigonometry well, students must first know the parts of a right triangle: opposite side, adjacent side, and hypotenuse. The hypotenuse is always the longest side and is opposite the right angle. Trigonometric identities and values are often used in calculations. For example, sin 90° = 1 and cos 0° = 1 are common values. Trigonometry can be made easier with practice and diagrams. It improves reasoning and calculation skills. In 10th standard, it forms a strong base for higher mathematics in 11th and 12th. Students should learn formulas carefully and apply them correctly. Trigonometry is not only useful for exams but also for understanding real-world measurements. It plays a key role in many scientific and technical applications."
+    ],
+    Nouns: [
+      "A noun is a word that names a person, place, animal, thing, or idea. Nouns are one of the most important parts of speech in English grammar. Examples of nouns include teacher, school, dog, book, and happiness. Every sentence usually contains a noun because it tells us what or whom we are talking about. Nouns help make communication clear and meaningful. There are different types of nouns, such as common nouns, proper nouns, collective nouns, abstract nouns, and material nouns. A common noun refers to a general name, like city or boy. A proper noun gives a special name, like Chennai or Ravi. Learning nouns helps students build better sentences. It is a basic and essential grammar topic.",
+      "Common nouns are not capitalized unless they begin a sentence, but proper nouns always begin with a capital letter. Collective nouns name a group, such as team, class, or flock. Abstract nouns refer to feelings or ideas, such as honesty, love, or bravery. Material nouns name substances or materials, such as gold, wood, and water. Nouns can be singular or plural depending on whether they refer to one or more than one. For example, book becomes books and child becomes children. Students should learn to identify nouns correctly in sentences. Nouns are used in subjects, objects, and descriptions. A strong understanding of nouns improves grammar, writing, and speaking. They form the foundation of sentence structure in English."
+    ],
+    Pronouns: [
+      "A pronoun is a word used in place of a noun to avoid repetition and make sentences smoother. Pronouns help improve sentence flow and make language easier to understand. Common pronouns include he, she, it, they, we, you, and I. For example, instead of saying “Ravi is a good boy. Ravi studies well,” we can say “Ravi is a good boy. He studies well.” This makes the sentence sound better. Pronouns are very useful in both spoken and written English. They save time and make communication more natural. Pronouns are an important part of grammar and sentence formation. Without pronouns, language would become repetitive and awkward. Learning pronouns helps students write and speak more clearly.",
+      "There are different types of pronouns such as personal pronouns, possessive pronouns, reflexive pronouns, and demonstrative pronouns. Personal pronouns include I, you, he, she, it, we, and they. Possessive pronouns show ownership, such as mine, yours, his, and theirs. Reflexive pronouns include myself, yourself, herself, and themselves. Demonstrative pronouns include this, that, these, and those. Pronouns must agree with the noun they replace in number and gender. For example, “The girls are singing. They are happy.” Using the correct pronoun is important for grammar accuracy. Pronouns are used in every form of communication. Understanding pronouns helps students create better and more natural English sentences."
+    ],
+    Verbs: [
+      "A verb is a word that shows action, state, or occurrence in a sentence. It is one of the most important parts of speech because every sentence needs a verb to express meaning. Verbs tell us what the subject is doing or what condition it is in. Examples of action verbs include run, eat, write, and play. Examples of state verbs include is, am, are, seem, and belong. Verbs make sentences active and complete. For example, in the sentence “The boy runs fast,” the word runs is the verb. Without verbs, sentences would not make sense. Learning verbs is necessary for correct grammar and sentence construction. Verbs are used in speaking, writing, and communication every day.",
+      "Verbs can change form depending on tense, subject, and usage. The three main tenses are present, past, and future. For example, go becomes went in the past tense and will go in the future tense. Helping verbs such as is, are, was, were, has, have, and will are used along with main verbs. Some verbs are regular and add -ed in the past tense, like played or walked. Others are irregular, like go/went and eat/ate. Students must learn how to use verbs correctly in sentences. Verbs help describe actions, habits, plans, and events. A good understanding of verbs improves grammar and communication skills. Verbs are the heart of every sentence."
+    ],
+    Physics: [
+      "Physics is a branch of science that studies matter, energy, force, motion, and the laws of nature. It helps us understand how objects move, how light travels, how sound is produced, and how energy is transferred. Physics explains many things we see in daily life, such as gravity, electricity, magnets, and machines. It is based on observation, experiments, and calculations. Important topics in 10th physics include motion, force, work, energy, light, and electricity. Physics helps students understand the scientific reasons behind natural events. It is useful in technology, engineering, medicine, and transportation. It also helps improve logical thinking and problem-solving skills. Physics is both practical and interesting. It plays a major role in modern science and inventions.",
+      "Some important concepts in physics are speed, velocity, acceleration, force, and energy. Speed tells us how fast an object moves, while force causes a change in motion. Work is done when a force moves an object over a distance. Energy exists in many forms such as heat, light, sound, and electricity. Students also learn about reflection and refraction of light, as well as basic electrical circuits. Physics uses formulas and units to measure quantities accurately. It is important to understand the definitions and applications clearly. Physics is present in daily activities such as riding a bicycle, using fans, and switching on lights. A strong understanding of physics builds a base for higher scientific studies. It is a key subject for students interested in science and technology."
+    ],
+    Chemistry: [
+      "Chemistry is the branch of science that studies substances, their properties, composition, structure, and the changes they undergo. It helps us understand what matter is made of and how different materials react with each other. Everything around us, including air, water, food, and metals, involves chemistry. Chemistry explains atoms, molecules, elements, compounds, acids, bases, and chemical reactions. It is an important part of daily life, from cooking and cleaning to medicine and industry. In 10th standard, students learn the basics of atoms, periodic table, reactions, and compounds. Chemistry helps develop observation and analytical skills. It is useful in medicine, agriculture, engineering, and environmental science. It is both theoretical and practical. Chemistry plays a major role in understanding the material world.",
+      "An atom is the smallest unit of an element, and molecules are formed when atoms combine. Elements are pure substances such as oxygen, hydrogen, and iron. Compounds are formed when two or more elements combine chemically, like water and carbon dioxide. Chemical reactions happen when substances change into new substances. Students also learn about acids, bases, salts, and pH values. The periodic table organizes elements based on their properties. Chemistry also includes balancing equations and understanding physical and chemical changes. It is important to perform chemistry experiments carefully and safely. A good understanding of chemistry helps explain many natural and man-made processes. It forms a strong base for future scientific learning."
+    ],
+    Biology: [
+      "Biology is the branch of science that studies living organisms and life processes. It helps us understand plants, animals, humans, microorganisms, and how they grow, function, and survive. Biology explains important life activities such as nutrition, respiration, circulation, excretion, and reproduction. It also teaches us about cells, tissues, organs, and organ systems. In 10th standard, students learn the basics of life science and how living things interact with their environment. Biology is important for understanding health, diseases, ecosystems, and the human body. It is useful in medicine, agriculture, environmental science, and genetics. Biology connects science with everyday life in a very practical way. It also develops curiosity about nature and life. It is one of the most interesting branches of science.",
+      "The cell is known as the basic unit of life because all living organisms are made up of cells. Plants make their own food through photosynthesis, while animals depend on other sources for food. Biology also includes the study of classification, heredity, and adaptation. Students learn about the structure and functions of organs like the heart, lungs, and brain. Reproduction ensures the continuation of species, while ecosystems show how organisms depend on one another. Biology helps us understand how diseases spread and how health can be protected. It also explains the importance of biodiversity and conservation. Careful observation and diagrams are important in biology learning. A strong understanding of biology is helpful for many science-based careers. It is essential for understanding life itself."
+    ],
+    History: [
+      "History studies past events History is the study of past events, people, civilizations, and important changes that shaped the world. It helps us understand how societies, cultures, and nations developed over time. History teaches us about kings, empires, freedom struggles, wars, reforms, and revolutions. It also explains how people lived in different periods and how their actions affected the future. In 10th standard, students learn about important national and world events. History helps us remember achievements, mistakes, and lessons from the past. It develops critical thinking and understanding of society. History is not just about dates, but also about causes and effects. It connects the past with the present. Studying history helps students become more aware and informed citizens.",
+      "It helps understand how societies evolvedImportant parts of history include ancient, medieval, and modern periods. Students learn about rulers, social movements, colonization, and independence struggles. The Indian freedom movement is one of the major topics in school history. Great leaders like Mahatma Gandhi, Subhas Chandra Bose, and Jawaharlal Nehru played important roles in shaping India. History also includes world events such as the Industrial Revolution and World Wars. By studying history, students understand how political, economic, and cultural changes happen. Historical sources like monuments, coins, books, and records help us learn about the past. History teaches values such as patriotism, justice, and awareness. It helps students appreciate heritage and traditions. Understanding history helps build a better future."
+    ],
+    Geography: [
+      "Geography studies Earth and its features.Geography is the study of the Earth, its features, climate, environment, and the relationship between people and their surroundings. It helps us understand landforms such as mountains, plains, plateaus, rivers, and oceans. Geography also teaches us about weather, natural resources, agriculture, population, and transportation. It explains how the Earth is divided into different regions and how people live in different environments. In 10th standard, students learn both physical and human geography. Geography helps us understand maps, directions, and locations. It is useful in planning, travel, environmental studies, and disaster management. Geography connects science and social life in a practical way. It makes students more aware of the world around them. It is an important and interesting subject.",
+      "It includes landforms, climate, and people.Physical geography includes natural features like mountains, rivers, deserts, forests, and climate zones. Human geography studies people, settlements, occupations, and how humans use resources. Students also learn map reading, scale, latitude, longitude, and symbols. Geography helps explain natural disasters such as earthquakes, floods, cyclones, and droughts. It teaches the importance of conserving water, forests, and soil. Understanding geography helps students know more about India and the world. It also explains why some areas are suitable for farming while others are industrial regions. Geography is closely related to economics, environment, and development. It improves observation and awareness skills. A good knowledge of geography helps students become more responsible towards nature and society."
+    ],
+    Civics: [
+      "Civics studies government and citizenship.Civics is the branch of social science that studies government, citizenship, rights, duties, laws, and public administration. It helps students understand how a country is governed and how citizens participate in democracy. Civics teaches the importance of rules, justice, equality, and responsibility in society. It explains the structure of government and the roles of leaders and public institutions. In 10th standard, students learn about democracy, elections, constitution, and rights. Civics helps students become aware of their responsibilities as citizens. It teaches respect for laws and public values. It also helps us understand how decisions are made in a country. Civics is important for building social awareness and responsibility. It plays a key role in shaping informed citizens.",
+      "It teaches rights and responsibilities.The Constitution is the supreme law of the country and provides the basic framework for governance. Civics explains fundamental rights such as freedom, equality, and education, along with duties like obeying laws and respecting the nation. Students also learn about local government, state government, and central government. Elections allow people to choose their representatives in a democracy. Civics teaches the value of voting and public participation. It also explains institutions such as parliament, judiciary, and executive. Understanding civics helps students know their role in society. It encourages fairness, discipline, and civic sense. Civics is essential for developing democratic values and social responsibility. It helps students become active and responsible members of the nation."
+    ]
+  },
+
+  "12th": {
+    Calculus: [
+      "Calculus studies change and motion using differentiation and integration.Calculus is a branch of mathematics that studies change and motion. It helps us understand how quantities increase or decrease over time. Calculus is mainly divided into differential calculus and integral calculus. Differential calculus deals with rates of change, while integral calculus deals with accumulation and area. It is very useful in science, engineering, economics, and physics. Students learn how functions behave and how to calculate slopes and areas. The concept of limits is very important in calculus. A limit helps us understand the value a function approaches. Calculus is often used to solve real-world problems involving speed, growth, and motion. It is one of the most important topics in higher mathematics.",
+      "It is widely used in engineering, physics, and economics.In differential calculus, students learn about derivatives and how to find the rate of change of a function. For example, velocity is the derivative of displacement. In integral calculus, students learn about integration and how it helps in finding area under curves. Calculus is useful in studying graphs and understanding how functions rise or fall. It helps in solving optimization problems like finding maximum profit or minimum cost. Students must understand formulas, rules, and applications clearly. Practice is very important in calculus because it involves step-by-step problem solving. Though it may seem difficult at first, regular learning makes it easier. Calculus builds strong analytical and reasoning skills. It forms a solid base for many advanced subjects."
+    ],
+    Matrices: [
+      "Matrices are rectangular arrays of numbers arranged in rows and columns.A matrix is a rectangular arrangement of numbers, symbols, or expressions in rows and columns. Matrices are used to organize and solve mathematical problems in a structured way. Each value in a matrix is called an element. Matrices are represented using capital letters such as A, B, and C. They are widely used in algebra, computer science, physics, and engineering. The size or order of a matrix is written in the form rows × columns, such as 2 × 3 or 3 × 3. Matrices help in solving systems of linear equations easily. They make complex calculations more manageable. Matrices are an important topic in higher secondary mathematics. They are both practical and useful in many fields.",
+      "They are used to solve systems of equations and in transformations.Students learn different types of matrices such as row matrix, column matrix, square matrix, zero matrix, and identity matrix. Matrix operations include addition, subtraction, multiplication, and transpose. These operations follow specific rules and must be done carefully. The determinant and inverse of a matrix are also important concepts. Matrices are often used to solve equations with multiple variables. In computer graphics, matrices help in image transformations and animations. They are also used in statistics and data science. Understanding matrices improves logical thinking and problem-solving skills. Students should practice matrix operations regularly to gain confidence. Matrices are a key foundation for advanced mathematics and technical applications."
+    ],
+    Probability: [
+      "Probability measures the chance of an event happening.Probability is the branch of mathematics that deals with chance and uncertainty. It helps us predict how likely an event is to happen. Probability is used in games, weather forecasting, statistics, science, and daily decision-making. The value of probability lies between 0 and 1. A probability of 0 means the event is impossible, while 1 means it is certain. For example, the probability of getting a head in a coin toss is 1/2. Probability helps students understand outcomes in a logical way. It is an important part of mathematical reasoning. Students learn how to calculate and compare possible outcomes. It is a practical and interesting topic.",
+      "It is useful in statistics, data analysis, and prediction.Important terms in probability include experiment, outcome, event, sample space, and favorable outcomes. An experiment is an action like tossing a coin or rolling a die. The sample space is the set of all possible outcomes. Probability is calculated by dividing favorable outcomes by total outcomes. Students also learn about independent and dependent events. Probability is widely used in business, economics, science, and research. It helps in risk analysis and prediction. Solving probability problems improves analytical thinking and decision-making skills. With regular practice, students can solve probability questions more easily. It is a useful topic for both academics and real life."
+    ],
+    Electrostatics: [
+      "Electrostatics deals with electric charges at rest.Electrostatics is the branch of physics that deals with electric charges at rest. It explains how charged objects attract or repel each other. Charges can be positive or negative, and like charges repel while unlike charges attract. Electrostatics is an important part of electricity and helps us understand many natural and scientific phenomena. Students learn about electric force, electric field, electric potential, and Coulomb’s law. Electrostatics is used in photocopiers, printers, spray painting, and air purifiers. It also helps explain lightning and static electricity. This topic is very important in 12th standard physics. It builds a strong foundation for understanding current electricity and electronics. Electrostatics is both theoretical and practical.",
+      "It explains electric force, electric field, and potential.When two charged objects come close, they exert a force on each other. Coulomb’s law helps us calculate this force. The electric field describes the region around a charged object where another charge experiences force. Electric potential refers to the work done in moving a unit positive charge from one point to another. Students also study capacitors and their uses in storing electric charge. Electrostatics requires understanding formulas and diagrams clearly. It is closely connected with concepts in engineering and technology. Regular numerical practice is essential for mastering this chapter. Electrostatics also helps students understand how electric devices work. It is a major topic in higher secondary physics."
+    ],
+    "Organic Chemistry": [
+      "Organic chemistry is the branch of chemistry that studies carbon compounds and their properties. Carbon is a unique element because it can form a large number of compounds. Organic chemistry includes substances like hydrocarbons, alcohols, acids, and polymers. It is important because many living things and everyday materials are made of organic compounds. Fuels, medicines, plastics, food, and cosmetics all involve organic chemistry. Students learn about the structure, naming, and reactions of carbon compounds. Organic chemistry helps explain how molecules are formed and transformed. It is a very important topic in 12th chemistry. It connects chemistry with real-life applications. It is both interesting and useful.",
+      "It includes hydrocarbons, alcohols, acids, and polymers.Hydrocarbons are compounds made only of carbon and hydrogen. They are classified into alkanes, alkenes, and alkynes based on their bonding. Students also learn about functional groups such as alcohol, aldehyde, ketone, and carboxylic acid. These groups determine the chemical behavior of compounds. Organic chemistry also includes reactions like substitution, addition, and combustion. Naming compounds correctly using IUPAC rules is an important skill. Organic chemistry is widely used in pharmaceuticals, agriculture, and industry. It may seem complex at first, but understanding patterns makes it easier. Practice in formulas and reactions is very important. A strong grasp of organic chemistry is useful for many science-related careers."
+    ],
+    Genetics: [
+      "Genetics studies heredity and variation in living organisms.Genetics is the branch of biology that studies heredity and variation in living organisms. It explains how traits are passed from parents to offspring. Traits such as eye color, height, and blood group are inherited through genes. Genes are located on chromosomes and carry genetic information. Genetics helps us understand why children resemble their parents. It also explains how differences appear among individuals of the same species. Students learn about DNA, genes, chromosomes, and inheritance patterns. Genetics is important in medicine, agriculture, biotechnology, and evolution. It is one of the most fascinating topics in biology. It helps explain the science of life and inheritance.",
+      "It explains genes, DNA, inheritance, and mutations.Gregor Mendel is known as the father of genetics because he studied inheritance in pea plants. His experiments helped explain dominant and recessive traits. Students also learn about genotype and phenotype. The genotype refers to genetic makeup, while phenotype refers to visible traits. Genetics helps us understand inherited diseases and genetic disorders. It is also useful in plant breeding and improving crop quality. DNA is the molecule that stores hereditary information. Modern genetics is used in gene therapy, cloning, and biotechnology. Understanding genetics helps students connect biology with health and evolution. It is a very important and meaningful chapter in life science."
+    ],
+    Prose: [
+      "Prose is written or spoken language in its ordinary form.Prose is a form of written or spoken language that follows a natural flow of speech and grammar. Unlike poetry, prose does not usually have a fixed rhythm or rhyme. It is the most common form of writing used in textbooks, stories, essays, articles, and novels. In English literature, prose helps students understand ideas, emotions, events, and characters in a clear way. Prose passages often teach values, life lessons, and communication skills. Students read prose to improve comprehension, vocabulary, and interpretation. It is an important part of the English syllabus in 12th standard. Prose develops reading habits and critical thinking. It also helps students express their thoughts more effectively. It is both educational and enjoyable.",
+      "It includes essays, stories, and passages.Prose can be fictional or non-fictional depending on its purpose and content. Fictional prose includes short stories and novels, while non-fictional prose includes essays, speeches, and biographies. Students are often asked to identify themes, character traits, and moral values in prose lessons. Prose also improves sentence understanding and writing style. Reading prose carefully helps in answering comprehension and literary questions. It introduces students to different authors, cultures, and perspectives. Good prose writing uses clear language, proper grammar, and meaningful ideas. It helps students think deeply and communicate better. Understanding prose is useful not only for exams but also for life. It plays an important role in language learning and literature."
+    ],
+    Poetry: [
+      "Poetry expresses ideas and emotions through rhythm and style.Poetry is a form of literature that expresses thoughts, feelings, and ideas in a creative and artistic way. It often uses rhythm, rhyme, imagery, and figurative language to create meaning. Poems can be short or long and may talk about nature, love, life, society, or emotions. Poetry helps students appreciate the beauty and power of language. In 12th standard, poetry is an important part of English literature. It develops imagination, interpretation, and emotional understanding. Poems often carry deep meanings and hidden messages. Reading poetry helps students improve vocabulary and literary appreciation. It also encourages creative thinking and expression. Poetry is both meaningful and beautiful.",
+      "It often uses imagery, rhyme, and literary devicesImportant poetic devices include simile, metaphor, personification, alliteration, and rhyme. These devices make poems more expressive and interesting. Students often study the theme, tone, mood, and message of a poem. Poetry also teaches how words can create pictures in the mind. Understanding poetry requires careful reading and interpretation. Some poems are simple and direct, while others are symbolic and thoughtful. Students should focus on the poet’s message and the emotions expressed. Poetry helps build language skills and cultural awareness. It is useful for both academics and personal growth. A good understanding of poetry makes English literature more enjoyable and meaningful."
+    ],
+    Grammar: [
+      "Grammar is the system of rules that helps us form correct sentences.Grammar is the set of rules that helps us use language correctly and meaningfully. It is the foundation of speaking and writing proper English. Grammar includes parts of speech, sentence structure, tenses, articles, prepositions, conjunctions, voice, and narration. Good grammar helps students communicate clearly and avoid confusion. In 12th standard, grammar is important for both academic writing and examinations. It improves sentence formation, correctness, and fluency. Learning grammar helps in writing essays, letters, reports, and answers effectively. It also builds confidence in speaking English. Grammar is not just about rules, but also about clear communication. It is one of the most essential parts of language learning.",
+      "It includes tense, voice, sentence structure, and transformation.Students learn how to form correct sentences using nouns, pronouns, verbs, adjectives, and adverbs. Tenses help indicate the time of an action, while articles and prepositions improve sentence accuracy. Voice and reported speech are also important grammar topics. Grammar exercises help students identify errors and correct them. A strong understanding of grammar improves reading, writing, and speaking skills. It also helps in competitive exams and professional communication. Practice is the key to mastering grammar. Students should focus on both rules and examples. Grammar makes language more organized and effective. It is an important skill for academic and everyday communication."
+    ],
+    "Indian Constitution": [
+      "The Indian Constitution is the supreme law of India.The Indian Constitution is the supreme law of India and forms the foundation of the country’s legal and political system. It was adopted on 26th January 1950 and provides the framework for governance. The Constitution defines the powers and responsibilities of the government and the rights and duties of citizens. It is one of the longest written constitutions in the world. The Indian Constitution is based on principles such as justice, liberty, equality, and fraternity. It helps maintain democracy and the rule of law in the country. Students learn about the structure and importance of the Constitution in political science. It is essential for understanding how India functions as a nation. It plays a major role in protecting the rights of the people.",
+      "It defines rights, duties, and the structure of government.The Constitution includes important features such as fundamental rights, directive principles, and fundamental duties. Fundamental rights protect citizens and ensure freedom and equality. The Constitution also establishes the Parliament, President, Prime Minister, judiciary, and other institutions. It explains how laws are made and how justice is maintained. Dr. B.R. Ambedkar is known as the chief architect of the Indian Constitution. The Constitution is a living document and can be amended when needed. It guides the country in maintaining unity and democracy. Understanding the Constitution helps students become aware and responsible citizens. It is an important chapter in civics and political science. It helps build democratic values and national awareness."
+    ],
+    "World Geography": [
+      "World Geography studies continents, climate, resources, and population.World Geography is the study of the physical and human features of the Earth on a global scale. It helps students understand continents, oceans, mountains, rivers, climate zones, and countries around the world. World Geography explains how landforms, weather, natural resources, and human activities vary from one region to another. It also studies population, agriculture, industries, and trade in different parts of the world. This subject helps students gain knowledge about the Earth and its diversity. It improves map-reading and global awareness. World Geography is useful for understanding environmental issues and international development. It connects natural science with social studies. It is both informative and practical.",
+      "It helps understand global physical and human features.Students learn about major continents such as Asia, Africa, Europe, North America, South America, Australia, and Antarctica. They also study important oceans, climate patterns, vegetation, and human settlements. Latitude and longitude help identify places on the globe. World Geography explains why some places are hot, cold, rainy, or dry. It also teaches the importance of conserving natural resources and protecting the environment. Geography helps students understand global issues such as pollution, climate change, and urbanization. It is useful in travel, planning, trade, and disaster management. A good understanding of world geography helps students become more informed global citizens. It is an important part of higher secondary education."
+    ],
+    "Economics Basics": [
+      "Economics studies production, consumption, and distribution of wealth.Economics is the study of how people use resources to satisfy their needs and wants. It helps us understand production, consumption, distribution, and exchange of goods and services. Economics explains how individuals, businesses, and governments make financial decisions. It is an important subject because resources are limited while human wants are unlimited. Economics helps students understand money, markets, prices, income, and employment. It also explains how economies grow and develop over time. In 12th standard, students learn the basic concepts of microeconomics and macroeconomics. Economics is useful in business, banking, trade, and public policy. It connects classroom learning with real-life situations. It is both practical and important.",
+      "It explains demand, supply, market, and resources.Important topics in economics include demand, supply, market, opportunity cost, inflation, and national income. Demand refers to the desire and ability to buy goods, while supply refers to the availability of goods in the market. Economics also studies how prices are determined. It helps explain unemployment, poverty, and economic development. Students learn how the government influences the economy through policies and planning. Economics is useful in understanding everyday issues like price rise and budgeting. It improves logical thinking and decision-making skills. A strong understanding of economics helps students become financially aware and socially informed. It is an essential subject for understanding modern society and development."
+    ]
+  }
+};
+
+// ✏️ PRACTICE QUESTIONS
+const questions = {
+  "10th": {
+    Algebra: [
+      ["x + 2 = 5. x = ?", ["2","3","4"], "3"],
+      ["Variable means?", ["number","letter","symbol"], "letter"],
+      ["2(x+1)=?", ["2x+2","x+2","2+x"], "2x+2"],
+      ["Algebra uses?", ["letters","colors","maps"], "letters"],
+      ["Solve x=10-5?", ["5","6","7"], "5"]
+    ],
+    Geometry: [
+      ["A triangle has how many sides?", ["3","4","5"], "3"],
+      ["Sum of angles in triangle?", ["180","360","90"], "180"],
+      ["Square has equal?", ["sides","angles","both"], "both"],
+      ["Circle radius means?", ["center to edge","diameter","arc"], "center to edge"],
+      ["Right angle = ?", ["90","45","180"], "90"]
+    ],
+    Trigonometry: [
+      ["sin 90° = ?", ["1","0","-1"], "1"],
+      ["cos 0° = ?", ["1","0","-1"], "1"],
+      ["tan 45° = ?", ["1","0","-1"], "1"],
+      ["Trigonometry studies?", ["angles","plants","history"], "angles"],
+      ["Used in?", ["navigation","cooking","drawing"], "navigation"]
+    ],
+    Nouns: [
+      ["Noun is?", ["name","action","feeling"], "name"],
+      ["Dog is a?", ["noun","verb","adj"], "noun"],
+      ["City is?", ["place","action","thing"], "place"],
+      ["Happiness is?", ["idea","object","place"], "idea"],
+      ["Book is?", ["thing","action","none"], "thing"]
+    ],
+    Pronouns: [
+      ["He is a?", ["pronoun","noun","verb"], "pronoun"],
+      ["She replaces?", ["noun","verb","adj"], "noun"],
+      ["They refers to?", ["people","place","thing"], "people"],
+      ["It is used for?", ["objects","people","none"], "objects"],
+      ["We means?", ["group","single","none"], "group"]
+    ],
+    Verbs: [
+      ["Run is a?", ["verb","noun","adj"], "verb"],
+      ["Eat means?", ["action","place","thing"], "action"],
+      ["Write is?", ["verb","noun","none"], "verb"],
+      ["Jump is?", ["action","object","none"], "action"],
+      ["Sleep is?", ["verb","place","thing"], "verb"]
+    ],
+    Physics: [
+      ["Force unit?", ["Newton","Joule","Watt"], "Newton"],
+      ["Speed = ?", ["distance/time","time/distance","none"], "distance/time"],
+      ["Gravity pulls?", ["down","up","side"], "down"],
+      ["Energy unit?", ["Joule","Meter","Volt"], "Joule"],
+      ["Light travels?", ["fast","slow","none"], "fast"]
+    ],
+    Chemistry: [
+      ["H2O is?", ["water","oxygen","hydrogen"], "water"],
+      ["pH < 7?", ["acid","base","neutral"], "acid"],
+      ["NaCl is?", ["salt","acid","base"], "salt"],
+      ["Atom is?", ["smallest unit","big","none"], "smallest unit"],
+      ["Gas example?", ["Oxygen","Iron","Water"], "Oxygen"]
+    ],
+    Biology: [
+      ["Plants make food by?", ["photosynthesis","digestion","respiration"], "photosynthesis"],
+      ["Human heart does?", ["pump blood","think","breathe"], "pump blood"],
+      ["Cells are?", ["basic unit","big","none"], "basic unit"],
+      ["Plants need?", ["sunlight","stone","plastic"], "sunlight"],
+      ["Animals breathe?", ["oxygen","water","none"], "oxygen"]
+    ],
+    History: [
+      ["History studies?", ["past","future","math"], "past"],
+      ["Freedom fighters?", ["yes","no","maybe"], "yes"],
+      ["Kings ruled?", ["countries","games","food"], "countries"],
+      ["Ancient means?", ["old","new","future"], "old"],
+      ["War is?", ["conflict","peace","none"], "conflict"]
+    ],
+    Geography: [
+      ["Earth shape?", ["sphere","flat","square"], "sphere"],
+      ["Ocean is?", ["water","land","air"], "water"],
+      ["Mountain is?", ["landform","water","none"], "landform"],
+      ["Climate means?", ["weather","food","none"], "weather"],
+      ["River flows?", ["water","air","sand"], "water"]
+    ],
+    Civics: [
+      ["Government means?", ["rules","food","game"], "rules"],
+      ["Citizen is?", ["person","animal","thing"], "person"],
+      ["Rights are?", ["freedom","rules","none"], "freedom"],
+      ["Vote is?", ["choice","food","game"], "choice"],
+      ["Law means?", ["rule","place","none"], "rule"]
+    ]
+  },
+
+  "12th": {
+    Calculus: [
+      ["Derivative of x²?", ["x","2x","x²"], "2x"],
+      ["Integration is reverse of?", ["addition","differentiation","subtraction"], "differentiation"],
+      ["∫1 dx = ?", ["x","1","0"], "x"],
+      ["Slope of curve is found using?", ["integration","derivative","matrix"], "derivative"],
+      ["Calculus is used in?", ["motion","spelling","painting"], "motion"]
+    ],
+    Matrices: [
+      ["A matrix has?", ["rows and columns","angles","sentences"], "rows and columns"],
+      ["Identity matrix has?", ["1s on diagonal","all 0s","all 1s"], "1s on diagonal"],
+      ["Order of 2x3 means?", ["2 rows, 3 cols","3 rows, 2 cols","5 rows"], "2 rows, 3 cols"],
+      ["Matrix is used in?", ["equations","cooking","grammar"], "equations"],
+      ["Transpose swaps?", ["rows and columns","numbers and words","signs"], "rows and columns"]
+    ],
+    Probability: [
+      ["Probability value lies between?", ["0 and 1","1 and 2","-1 and 1"], "0 and 1"],
+      ["Certain event probability?", ["0","1","2"], "1"],
+      ["Impossible event probability?", ["0","1","-1"], "0"],
+      ["Probability means?", ["chance","mass","force"], "chance"],
+      ["Coin toss outcomes?", ["2","3","4"], "2"]
+    ],
+    Electrostatics: [
+      ["SI unit of charge?", ["Coulomb","Newton","Volt"], "Coulomb"],
+      ["Like charges?", ["attract","repel","disappear"], "repel"],
+      ["Electric field is due to?", ["charge","mass","heat"], "charge"],
+      ["Electron has?", ["negative charge","positive charge","no charge"], "negative charge"],
+      ["Electrostatics studies?", ["charges at rest","moving fluids","plants"], "charges at rest"]
+    ],
+    "Organic Chemistry": [
+      ["Organic chemistry mainly studies?", ["carbon compounds","metals","gases"], "carbon compounds"],
+      ["CH4 is?", ["methane","ethane","ethene"], "methane"],
+      ["Alcohol contains?", ["-OH","-COOH","-NH2"], "-OH"],
+      ["Hydrocarbons contain?", ["C and H","Na and Cl","H and O"], "C and H"],
+      ["Organic chemistry is important in?", ["medicines","stones","maps"], "medicines"]
+    ],
+    Genetics: [
+      ["DNA carries?", ["genetic information","water","oxygen"], "genetic information"],
+      ["Father of genetics?", ["Mendel","Newton","Darwin"], "Mendel"],
+      ["Genes are found on?", ["chromosomes","leaves","rocks"], "chromosomes"],
+      ["Heredity means?", ["passing traits","eating food","growing fast"], "passing traits"],
+      ["Eye colour is an example of?", ["trait","equation","element"], "trait"]
+    ],
+    Prose: [
+      ["Prose is written in?", ["ordinary language","formula","numbers"], "ordinary language"],
+      ["Essay is a form of?", ["prose","poetry","equation"], "prose"],
+      ["Prose focuses on?", ["clear expression","angles","speed"], "clear expression"],
+      ["Story belongs to?", ["prose","algebra","chemistry"], "prose"],
+      ["Prose is usually?", ["paragraph form","triangle form","table form"], "paragraph form"]
+    ],
+    Poetry: [
+      ["Poetry often uses?", ["imagery","formulas","graphs"], "imagery"],
+      ["Poem may have?", ["rhyme","matrix","atom"], "rhyme"],
+      ["Poetry expresses?", ["emotion","electricity","equations"], "emotion"],
+      ["A stanza is part of?", ["poem","map","law"], "poem"],
+      ["Poetry uses literary?", ["devices","machines","circuits"], "devices"]
+    ],
+    Grammar: [
+      ["Grammar helps us form?", ["correct sentences","chemical reactions","graphs"], "correct sentences"],
+      ["Tense shows?", ["time","place","mass"], "time"],
+      ["Active and passive are?", ["voice","noun","tense"], "voice"],
+      ["Verb must agree with?", ["subject","object","image"], "subject"],
+      ["Articles are?", ["a, an, the","is, am, are","he, she, it"], "a, an, the"]
+    ],
+    "Indian Constitution": [
+      ["Supreme law of India?", ["Constitution","Budget","Parliament"], "Constitution"],
+      ["Fundamental Rights belong to?", ["citizens","machines","animals"], "citizens"],
+      ["India is a?", ["democracy","planet","kingdom only"], "democracy"],
+      ["Constitution gives?", ["rules of governance","recipes","maps"], "rules of governance"],
+      ["Dr. B.R. Ambedkar is known for?", ["Constitution","gravity","evolution"], "Constitution"]
+    ],
+    "World Geography": [
+      ["Largest continent?", ["Asia","Africa","Europe"], "Asia"],
+      ["Water cycle includes?", ["evaporation","multiplication","digestion"], "evaporation"],
+      ["Climate affects?", ["living conditions","table size","spelling"], "living conditions"],
+      ["Mount Everest is in?", ["Asia","Africa","Australia"], "Asia"],
+      ["Geography studies?", ["Earth","atoms","verbs"], "Earth"]
+    ],
+    "Economics Basics": [
+      ["Demand means?", ["want backed by ability to buy","free gift","tax only"], "want backed by ability to buy"],
+      ["Supply means?", ["availability of goods","weather report","population only"], "availability of goods"],
+      ["Economics studies?", ["resources and choices","only money","only food"], "resources and choices"],
+      ["Market is?", ["place for buying/selling","river","mountain"], "place for buying/selling"],
+      ["Scarcity means?", ["limited resources","extra resources","free resources"], "limited resources"]
+    ]
+  }
+};
+
+// 📖 SHOW LEARN
+function showLearn() {
+  let data = learnData[studentClass][topic];
+
+  if (!data) {
+    document.getElementById("output").innerHTML = "<p>No learning content found for this topic.</p>";
+    return;
+  }
+
+document.getElementById("output").innerHTML = `
+  <p>${data[0]}</p>
+  <p>${data[1]}</p>
+  <br>
+  <button onclick="goBack()">🔙 Back</button>
+`;
+}
+
+// ✏️ SHOW PRACTICE
+function showPractice() {
+
+  let qSet = questions[studentClass][topic];
+
+  if (!qSet) {
+    document.getElementById("output").innerHTML =
+      "<p>No practice questions found for this topic.</p>";
+    return;
+  }
+
+  startTimer();
+
+  qSet = [...qSet];
+
+  qSet.sort(() => Math.random() - 0.5);
+
+  let html = "";
+
+  qSet.forEach((q, i) => {
+
+    html += `<p><b>${i + 1}. ${q[0]}</b></p>`;
+
+    q[1].forEach(opt => {
+      html += `
+        <input type="radio" name="q${i}" value="${opt}">
+        ${opt}<br>
+      `;
+    });
+
+    html += "<br>";
+  });
+
+  html += `
+    <button onclick="checkAnswers()">Submit</button>
+    <button onclick="goBack()">🔙 Back</button>
+  `;
+
+  window.answers = qSet.map(q => q[2]);
+
+  document.getElementById("output").innerHTML = html;
+}
+function startTimer() {
+
+  clearInterval(timerInterval);
+
+  timeLeft = 60;
+
+  timerInterval = setInterval(() => {
+
+    document.getElementById("timer").innerText =
+      "⏱ Time Left: " + timeLeft + " sec";
+
+    timeLeft--;
+
+    if(timeLeft < 0) {
+
+      clearInterval(timerInterval);
+
+      alert("⏰ Time's Up!");
+
+      checkAnswers();
+    }
+
+  }, 1000);
+
+}
+
+// 🎯 CHECK ANSWERS + STORE + RESULT
+function checkAnswers() {
+
+clearInterval(timerInterval);
+
+  let score = 0;
+
+  answers.forEach((ans, i) => {
+    let selected = document.querySelector(`input[name="q${i}"]:checked`);
+    if(selected && selected.value.trim() === ans.trim()) score++;
+  });
+
+  let user = localStorage.getItem("currentUser");
+  let allData = JSON.parse(localStorage.getItem("progressData")) || {};
+
+  if(!allData[user]) {
+    allData[user] = [];
+  }
+
+  allData[user].push(score);
+  localStorage.setItem("progressData", JSON.stringify(allData));
+
+let message = "";
+
+if(score <= 2){
+    message = "🌱 Keep Learning!";
+}
+else if(score <= 4){
+    message = "🚀 Great Progress!";
+}
+else{
+    message = "🏆 Subject Master!";
+}
+
+  document.getElementById("output").innerHTML = `
+    <div style="text-align:center;">
+      <div style="font-size:55px; font-weight:bold; color:teal;">
+        ${score} / 5
+      </div>
+
+      <div style="font-size:22px; margin-top:10px;">
+        ${message}
+      </div>
+
+      <br>
+
+      <button onclick="viewProgress()">View Progress 📊</button>
+      <br><br>
+      <button onclick="goBack()">🔙 Back to Subjects</button>
+      <button onclick="showPractice()">🔄 Retry Test</button>
+    </div>
+  `;
+}
+
+// 📈 GO TO PROGRESS PAGE
+function viewProgress() {
+  window.location.href = "progress.html";
+}
+
+// 🔙 BACK TO SUBJECTS
+function goBack() {
+  localStorage.removeItem("topic");
+  window.location.href = "subject.html";
+}
+</script>
+</body>
+</html>

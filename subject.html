@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Subjects</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      padding: 20px;
+      background: #f4f6f9;
+      margin: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+      padding: 10px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: 0.3s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: contain;
+      background-color: #f0f0f0;
+      display: block;
+    }
+
+    .card h3 {
+      margin: 10px 0 5px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: gray;
+      margin-bottom: 10px;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+
+    .selected {
+      border: 3px solid teal;
+      transform: translateY(-5px);
+    }
+
+    button {
+      padding: 12px 18px;
+      margin: 10px;
+      background: teal;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    .home-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      padding: 10px 15px;
+      background: teal;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      z-index: 1000;
+    }
+
+    /* ===== STANDARD SWITCHER ===== */
+    #stdSwitcherWrap {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+      font-family: Arial, sans-serif;
+    }
+
+    #stdBadge {
+      background: teal;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-block;
+      line-height: 1;
+      min-width: 72px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+
+      width: fit-content !important;
+      max-width: fit-content !important;
+      height: auto !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+
+    #stdMenu {
+      display: none;
+      position: absolute;
+      top: 42px;
+      right: 0;
+      background: white;
+      border-radius: 12px;
+      min-width: 110px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+      overflow: hidden;
+    }
+
+    #stdMenu div {
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #222;
+      cursor: pointer;
+      background: white;
+      text-align: left;
+      line-height: 1.2;
+      width: auto !important;
+      margin: 0 !important;
+      border: none !important;
+    }
+
+    #stdMenu div:hover {
+      background: #f2f2f2;
+    }
+
+    #topics {
+      margin-top: 15px;
+    }
+
+    h2 {
+      margin-top: 70px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <button class="home-btn" onclick="goHome()">🏠 Home</button>
+
+  <!-- 🎓 STANDARD SWITCHER -->
+  <div id="stdSwitcherWrap">
+    <div id="stdBadge" onclick="toggleClassMenu()">10th ▼</div>
+
+    <div id="stdMenu">
+      <div onclick="changeClass('10th')">10th</div>
+      <div onclick="changeClass('12th')">12th</div>
+    </div>
+  </div>
+
+  <h2>Select Subject 📚</h2>
+
+  <div id="subjects" class="grid">
+
+    <div class="card" onclick="selectSubject(this, 'Maths')">
+      <img src="https://img.freepik.com/premium-vector/cartoon-math-chalkboard-background_23-2148154590.jpg">
+      <h3 id="mathsTitle">Maths</h3>
+      <p>Numbers & Logic</p>
+    </div>
+
+    <div class="card" onclick="selectSubject(this, 'Science')">
+      <img src="https://img.freepik.com/free-vector/hand-drawn-science-education-background_23-2148499325.jpg">
+      <h3 id="scienceTitle">Science</h3>
+      <p>Explore the world</p>
+    </div>
+
+    <div class="card" onclick="selectSubject(this, 'English')">
+      <img src="https://img.freepik.com/free-vector/hand-drawn-english-book-background_23-2149483336.jpg">
+      <h3 id="englishTitle">English</h3>
+      <p>Words & Fun</p>
+    </div>
+
+    <div class="card" onclick="selectSubject(this, 'Social')">
+      <img src="https://rachnasagar.in/assets/images/product/big/2961-f-e-Social-Science-TB-6.jpg">
+      <h3 id="socialTitle">Social</h3>
+      <p>History & Society</p>
+    </div>
+
+  </div>
+
+  <h2 id="selectedTitle"></h2>
+  <div id="topics"></div>
+
+  <script>
+    let studentClass = localStorage.getItem("class") || "10th";
+
+    // 📚 SUBJECT + TOPIC DATA
+    const syllabus = {
+      "10th": {
+        Maths: ["Algebra", "Geometry", "Trigonometry"],
+        Science: ["Physics", "Chemistry", "Biology"],
+        English: ["Nouns", "Pronouns", "Verbs"],
+        Social: ["History", "Geography", "Civics"]
+      },
+
+      "12th": {
+        Maths: ["Calculus", "Matrices", "Probability"],
+        Science: ["Electrostatics", "Organic Chemistry", "Genetics"],
+        English: ["Prose", "Poetry", "Grammar"],
+        Social: ["Indian Constitution", "World Geography", "Economics Basics"]
+      }
+    };
+
+    // 🎓 Update badge text
+    function updateBadge() {
+      document.getElementById("stdBadge").innerText = studentClass + " ▼";
+    }
+
+    // 🎓 Update subject titles
+    function updateTitles() {
+      document.getElementById("mathsTitle").innerText =
+        studentClass === "12th" ? "Maths II" : "Maths";
+
+      document.getElementById("scienceTitle").innerText =
+        studentClass === "12th" ? "Science II" : "Science";
+
+      document.getElementById("englishTitle").innerText =
+        studentClass === "12th" ? "English II" : "English";
+
+      document.getElementById("socialTitle").innerText =
+        studentClass === "12th" ? "Social II" : "Social";
+
+      document.getElementById("selectedTitle").innerText = "";
+      document.getElementById("topics").innerHTML = "";
+
+      let cards = document.querySelectorAll(".card");
+      cards.forEach(card => card.classList.remove("selected"));
+    }
+
+    // 🔽 Open/close menu
+    function toggleClassMenu() {
+      let menu = document.getElementById("stdMenu");
+      menu.style.display = menu.style.display === "block" ? "none" : "block";
+    }
+
+    // 🔄 Change class
+    function changeClass(newClass) {
+      studentClass = newClass;
+      localStorage.setItem("class", newClass);
+      localStorage.removeItem("subject");
+      localStorage.removeItem("topic");
+
+      updateBadge();
+      updateTitles();
+
+      document.getElementById("stdMenu").style.display = "none";
+    }
+
+    // 📚 Select subject
+    function selectSubject(element, subject) {
+      let cards = document.querySelectorAll(".card");
+      cards.forEach(card => card.classList.remove("selected"));
+
+      element.classList.add("selected");
+
+      localStorage.setItem("subject", subject);
+   const userId = localStorage.getItem("userId");
+
+fetch(`http://localhost:8080/api/users/${userId}/subject`, {
+
+    method: "PUT",
+
+    headers: {
+        "Content-Type": "application/json"
+    },
+
+    body: JSON.stringify({
+        subject: subject
+    })
+
+})
+.then(response => response.json())
+.then(data => {
+
+    console.log("Subject saved successfully");
+    console.log(data);
+
+})
+.catch(error => {
+
+    console.error(error);
+
+});
+
+function selectSubject(element, subject) {
+
+  let cards = document.querySelectorAll(".card");
+  cards.forEach(card => card.classList.remove("selected"));
+
+  element.classList.add("selected");
+
+  localStorage.setItem("subject", subject);
+
+  // Save subject to backend
+  const userId = localStorage.getItem("userId");
+
+  fetch(`http://localhost:8080/api/users/${userId}/subject`, {
+
+      method: "PUT",
+
+      headers: {
+          "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify({
+          subject: subject
+      })
+
+  })
+  .then(response => response.json())
+  .then(data => {
+      console.log("Subject saved");
+  })
+  .catch(error => {
+      console.error(error);
+  });
+
+  let displaySubject = subject;
+
+  if (studentClass === "12th") {
+      displaySubject += " II";
+  }
+
+  document.getElementById("selectedTitle").innerText =
+      "You have chosen " + displaySubject + " 📚";
+
+  let topicsDiv = document.getElementById("topics");
+  let topics = syllabus[studentClass][subject];
+
+  topicsDiv.innerHTML = "";
+
+  topics.forEach(topic => {
+      topicsDiv.innerHTML += `
+          <button onclick="chooseTopic('${topic}')">${topic}</button>
+      `;
+  });
+
+}
+      let displaySubject = subject;
+      if (studentClass === "12th") {
+        displaySubject += " II";
+      }
+
+      document.getElementById("selectedTitle").innerText =
+        "You have chosen " + displaySubject + " 📚";
+
+      let topicsDiv = document.getElementById("topics");
+      let topics = syllabus[studentClass][subject];
+
+      topicsDiv.innerHTML = "";
+      topics.forEach(topic => {
+        topicsDiv.innerHTML += `
+          <button onclick="chooseTopic('${topic}')">${topic}</button>
+        `;
+      });
+    }
+localStorage.setItem("subject", subject);
+
+const userId = localStorage.getItem("userId");
+
+fetch(`http://localhost:8080/api/users/${userId}/subject`, {
+
+    method: "PUT",
+
+    headers: {
+        "Content-Type": "application/json"
+    },
+
+    body: JSON.stringify({
+        subject: subject
+    })
+
+})
+.then(response => response.json())
+.then(data => {
+    console.log("Subject saved");
+})
+.catch(error => {
+    console.error(error);
+});
+    // 📘 Choose topic
+    function chooseTopic(topic) {
+      localStorage.setItem("topic", topic);
+      window.location.href = "practice.html";
+    }
+
+    // 🏠 Home
+    function goHome() {
+      window.location.href = "index.html";
+    }
+
+    // ❌ Close dropdown if clicked outside
+    document.addEventListener("click", function(event) {
+      const wrap = document.getElementById("stdSwitcherWrap");
+      const menu = document.getElementById("stdMenu");
+
+      if (!wrap.contains(event.target)) {
+        menu.style.display = "none";
+      }
+    });
+
+    // 🚀 First load
+    updateBadge();
+    updateTitles();
+  </script>
+
+</body>
+</html>
